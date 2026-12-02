@@ -12,8 +12,10 @@ ENTRY = (
     "except the k."
 )
 
-assert len(ENTRY) <= 280, "entry exceeds the 280-character limit"
-assert "\n" not in ENTRY, "entry must be a single line"
+assert 1 <= len(ENTRY) <= 280, "entry must be 1-280 characters"
+assert ENTRY.strip() != "", "entry must not be whitespace-only"
+assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be a single line"
+assert not ENTRY.endswith("\n"), "entry must not have a trailing newline"
 
 
 def main():
